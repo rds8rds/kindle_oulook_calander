@@ -1,0 +1,65 @@
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+body { margin: 0; color: #101010; background: #fff; font-family: Arial, sans-serif; }
+[hidden] { display: none !important; }
+.page {
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 10px;
+}
+.days { flex: 1; min-height: 0; overflow: hidden; }
+.day { min-width: 0; padding: 9px 0 11px; border-top: 1px solid #b4b4b4; }
+.day:first-child { border-top: 3px solid #171717; }
+.day-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 7px; }
+.day h2 { font-size: 20px; line-height: 1.15; margin: 0; }
+.day-label { color: #444; font-size: 11px; font-weight: bold; margin-left: 6px; white-space: nowrap; }
+.events { list-style: none; padding: 0; margin: 0; }
+.event { border-left: 3px solid #b1b1b1; padding: 3px 0 3px 8px; margin: 0 0 4px; }
+.event-title {
+  display: block;
+  font-size: 16px;
+  line-height: 19px;
+  font-weight: bold;
+  max-height: 38px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+.event-time { display: block; font-size: 12px; line-height: 15px; color: #303030; }
+.event-time[aria-current="time"] {
+  display: table;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #000;
+  color: #fff;
+  font-weight: bold;
+}
+.empty, .more { font-size: 12px; line-height: 16px; margin: 0; color: #444; }
+.more { font-weight: bold; }
+.footer {
+  flex: none;
+  border: 1px solid #9a9a9a;
+  background: #eee;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 3px 8px;
+}
+.footer h1 { font-size: 13px; margin: 3px 8px 3px 0; }
+.footer-right { display: flex; align-items: center; font-size: 11px; color: #333; }
+.footer a { color: #101010; font-weight: bold; padding: 6px 0 6px 8px; }
+@media (orientation: landscape) and (min-width: 560px) {
+  .days { display: flex; }
+  .day, .day:first-child { flex: 1; border-top: 3px solid #171717; }
+  .day + .day { margin-left: 16px; }
+}
+@media (max-height: 420px) {
+  .page { padding: 6px 9px; }
+  .day { padding: 4px 0; }
+  .day-head { margin-bottom: 4px; }
+  .day h2 { font-size: 17px; }
+  .event { padding-top: 1px; padding-bottom: 1px; margin-bottom: 2px; }
+}
